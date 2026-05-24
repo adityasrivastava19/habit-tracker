@@ -15,5 +15,8 @@
         "mongodb"
     ],
     "author": "Aditya Srivastava",
-    "license": "MIT"
+    "license": "MIT",
+    "engines": {
+        "node": ">=20.19.0"
+    }
 }
