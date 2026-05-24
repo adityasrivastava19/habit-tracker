@@ -13,6 +13,10 @@ router.post('/register', async (req, res) => {
         await user.save();
         res.status(201).json({ message: 'User registered' });
     } catch (error) {
+        console.error('Registration error:', error.stack);
+        if (error.code === 11000) {
+            return res.status(400).json({ error: 'Username already exists' });
+        }
         res.status(500).json({ error: error.message });
     }
 });
